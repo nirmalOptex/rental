@@ -3,7 +3,6 @@ import authRoutes from "./modules/auth/auth.router";
 import userRoutes from "./modules/users/user.router";
 import { errorHandler } from "./common/middlewares/error.middleware";
 import itemRoutes from "./modules/items/item.router";
-import bookingRouter from "./modules/booking/booking.router";
 
 const app = express();
 
@@ -21,7 +20,6 @@ app.use((req, res, next) => {
 app.use("/api/auth", authRoutes);
 app.use("/api/users", userRoutes);
 app.use("/api/items", itemRoutes);
-app.use("/api/bookings", bookingRouter);
 
 // Error handler (must be last)
 app.use(errorHandler);
