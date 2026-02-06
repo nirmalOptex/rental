@@ -2,6 +2,8 @@ import "reflect-metadata";
 import { DataSource } from "typeorm";
 import { User } from "../modules/users/user.entity";
 import { Item } from "../modules/items/items.entity";
+import { Booking } from "../modules/booking/booking.entity";
+
 export const AppDataSource = new DataSource({
   type: "postgres",
   host: "localhost",
@@ -11,5 +13,5 @@ export const AppDataSource = new DataSource({
   database: "rental_db",
   synchronize: true, // Enabled to recreate tables
   logging: false,
-  entities: [User, Item],
+  entities: [User, Item ,Booking], 
 });

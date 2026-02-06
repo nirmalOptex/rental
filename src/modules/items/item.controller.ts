@@ -65,7 +65,7 @@ export class ItemController {
 
   // Get single item by ID
   static async getOne(req: Request, res: Response) {
-    const { id } = req.params;
+    const { id } = req.params as any;
     const item = await ItemController.itemRepo.findOne({
       where: { id },
       relations: ["owner"],
@@ -82,7 +82,7 @@ export class ItemController {
   // Update item (Owner only)
   static async update(req: Request, res: Response) {
     try {
-      const { id } = req.params;
+      const { id } = req.params as any;
       const userId = (req as any).userId;
       const item = await ItemController.itemRepo.findOne({
         where: { id },
@@ -110,7 +110,7 @@ export class ItemController {
   // Delete item (Owner only)
   static async delete(req: Request, res: Response) {
     try {
-      const { id } = req.params;
+      const { id } = req.params   as any;
       const userId = (req as any).userId;
       const item = await ItemController.itemRepo.findOne({
         where: { id },
